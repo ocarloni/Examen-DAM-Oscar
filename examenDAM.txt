@@ -1,0 +1,88 @@
+EXAMEN PRÁCTICO DE GIT — FASE 2
+ENTORNOS DE DESARROLLO · 1.º DAM
+Archivo de instrucciones publicado al comenzar la segunda parte
+
+IMPORTANTE
+- Continúa trabajando en tu repositorio local «examen-Identificador», creado en la fase 1.
+- El repositorio público que contiene este documento solo proporciona instrucciones.
+  No copies su carpeta .git al proyecto, no fusiones ambos historiales y no debes
+  publicar nada en GitHub.
+- Trabaja desde la terminal. Conserva los commits y las tres ramas del examen.
+- La entrega final será un solo archivo «entrega-Identificador.bundle» a través de Classroom.
+
+1. TERMINAR LA APLICACIÓN
+Sitúate en la rama main y comprueba que no hay cambios pendientes.
+Modifica App.java para que utilice Login.validar("Identificador") y Menu.mostrar().
+El método main de App.java debe incluir, en este orden, las siguientes instrucciones:
+
+    System.out.println("LOGIN Y MENU Identificador");
+    System.out.println("Acceso permitido: " + Login.validar("Identificador"));
+    Menu.mostrar();
+
+Mantén las tres clases App, Login y Menu. No introduzcas credenciales reales.
+Revisa los cambios antes de confirmarlos y realiza un commit con este mensaje exacto:
+  feat: integrar funcionalidades Identificador
+
+2. DOCUMENTAR LA INCIDENCIA DEL PUNTO 6 DE LA FASE 1
+Crea INCIDENCIAS.md. Explica con tus palabras:
+- qué ramas estabas fusionando y por qué surgió el conflicto;
+- qué archivo resultó afectado y qué indicó git status;
+- cómo eliminaste las marcas del conflicto sin perder funcionalidades;
+- cómo comprobaste la resolución.
+Si conservaste «estado-conflicto-Identificador.txt», incorpora su contenido como
+prueba de la situación inicial del conflicto. No inventes salidas.
+Haz un commit con el mensaje exacto:
+  docs: documentar incidencias Identificador
+
+3. VIAJE AL PASADO Y ETIQUETA HISTÓRICA
+Asegúrate de tener el directorio de trabajo limpio y estar en main.
+a) Muestra el historial, localiza el PRIMER commit (mensaje:
+   «feat: inicio examen Identificador») y anota su hash real.
+b) Desplázate a este primer commit.
+c) Comprueba el estado «detached HEAD» y observa el contenido de App.java.
+d) Consulta el código fuente de App.java en el commit antiguo y comprueba
+   que contiene el texto INICIO Identificador.
+e) Sin realizar commits en ese estado, crea una ETIQUETA llamada:
+   v0.1-inicial-Identificador
+f) Regresa a la rama main mediante git switch main.
+g) Inspecciona la versión actual de App.java, Login.java y Menu.java
+   y comprueba que conservan las modificaciones del apartado 1 de la FASE 2.
+h) Verifica que la etiqueta histórica apunta al PRIMER commit, no al actual.
+
+NO uses git reset --hard, no borres commits y no crees commits en detached HEAD.
+
+4. EVIDENCIAS
+Crea EVIDENCIAS.md con las SALIDAS REALES y una explicación breve de:
+- Revisa la identidad local de Git (user.name y user.email);
+- Revisa la definición del alias historial creado en la primera fase;
+- Revisa el historial gráfico con todas las ramas y etiquetas;
+- Revisa el estado de detached HEAD observado al consultar la versión inicial;
+- Revisa la referencia de la etiqueta histórica y comparación de App.java;
+- Revisa el contenido de App.java en la rama main y presencia de Login.java y Menu.java.
+Puedes copiar manualmente las salidas desde la terminal. No inventes datos.
+Añade EVIDENCIAS.md al repositorio y crea este commit EXACTO:
+  docs: registrar evidencias Identificador
+
+5. ETIQUETA DE ENTREGA
+Después de TODOS los commits, sitúate en main y crea una etiqueta:
+  v1.0-final-Identificador
+Comprueba que esta etiqueta apunta al último commit de main y que la etiqueta
+v0.1-inicial-Identificador continúa apuntando al primer commit.
+
+6. CREAR Y VERIFICAR LA ENTREGA
+Desde la carpeta del proyecto crea el bundle en la carpeta superior:
+  git bundle create ../entrega-Identificador.bundle --all
+Verifícalo con:
+  git bundle verify ../entrega-Identificador.bundle
+La verificación debe terminar sin errores. La opción --all debe incluir las
+ramas main, feature/login, feature/menu y las dos etiquetas anotadas.
+Comprueba antes de entregar que git status no muestra cambios pendientes.
+
+7. ENTREGA
+Sube únicamente «entrega-Identificador.bundle» a la tarea habilitada en Classroom.
+No entregues un ZIP del proyecto ni subas archivos de examen a GitHub.
+El archivo bundle conserva el historial, las ramas y las etiquetas, pero no
+incluye cambios no confirmados ni la configuración local de Git. Por eso has
+documentado la identidad y el alias en EVIDENCIAS.md antes de crear el bundle.
+
+FIN DE LA PRUEBA. 
